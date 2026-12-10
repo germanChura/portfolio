@@ -8,10 +8,10 @@ export const siteConfig = {
   description:
     "Portafolio de German Chura (German Oliver Chura Condori), desarrollador full stack en Puno, Perú. Experiencia en React, Next.js, Laravel, NestJS y React Native. Creador de la app Perdido y desarrollador en En Camino.",
   shortDescription:
-    "Ingeniero de sistemas y desarrollador full stack en Puno, Perú. Construyo productos web y móviles con impacto social.",
+    "Egresado de Ingeniería de Sistemas y desarrollador full stack en Puno, Perú. Construyo productos web y móviles con impacto social.",
   links: {
     linkedin: "https://pe.linkedin.com/in/german-chura",
-    github: "https://github.com/GermanUNAP",
+    github: "https://github.com/germanChura",
     youtube:
       "https://www.youtube.com/@germanoliverchuracondori4565/featured",
     tiktok: "https://www.tiktok.com/@germ4n_chura",

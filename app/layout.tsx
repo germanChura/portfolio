@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     description: siteConfig.shortDescription,
     firstName: "German",
     lastName: "Chura Condori",
-    username: "GermanUNAP",
+    username: "germanChura",
     images: [
       {
         url: "/og-image.png",

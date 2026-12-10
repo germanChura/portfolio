@@ -43,23 +43,39 @@ export const metadata: Metadata = {
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  name: `${title} | ${siteConfig.name}`,
-  description,
-  url: `${siteConfig.url}/proyectos`,
-  inLanguage: "es-PE",
-  isPartOf: {
-    "@id": `${siteConfig.url}/#website`,
-  },
-  mainEntity: {
-    "@type": "ItemList",
-    itemListElement: projects.map((project, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: project.name,
-      url: `${siteConfig.url}/proyectos/${project.slug}`,
-    })),
-  },
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      name: `${title} | ${siteConfig.name}`,
+      description,
+      url: `${siteConfig.url}/proyectos`,
+      inLanguage: "es-PE",
+      isPartOf: {
+        "@id": `${siteConfig.url}/#website`,
+      },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: projects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: project.name,
+          url: `${siteConfig.url}/proyectos/${project.slug}`,
+        })),
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Inicio", item: siteConfig.url },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Proyectos",
+          item: `${siteConfig.url}/proyectos`,
+        },
+      ],
+    },
+  ],
 };
 
 export default function ProjectsPage() {

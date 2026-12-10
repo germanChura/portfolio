@@ -352,6 +352,57 @@
   --scifi-star: rgba(38, 82, 160, 0.26);
 }
 
+/* ---------- Sección "Cómo trabajo" ---------- */
+.process-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.process-step {
+  position: relative;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.process-step:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--primary-rgb), 0.45);
+  box-shadow:
+    0 0 0 1px rgba(var(--primary-rgb), 0.16),
+    0 26px 60px -30px rgba(var(--primary-rgb), 0.5);
+}
+
+.process-number {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--teal-soft);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.process-step h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+.process-step p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.62;
+}
+
 /* ---------- Base ---------- */
 html {
   background: var(--scifi-space);

@@ -50,6 +50,29 @@ const techStack = [
 
 const marqueeItems = [...techStack, ...techStack, ...techStack, ...techStack];
 
+const processSteps = [
+  {
+    title: "Descubrir",
+    description:
+      "Entiendo el problema, los usuarios y el objetivo real del producto antes de escribir código.",
+  },
+  {
+    title: "Diseñar",
+    description:
+      "Defino arquitectura, modelo de datos y flujos; valido con diagramas UML y prototipos.",
+  },
+  {
+    title: "Construir",
+    description:
+      "Desarrollo de punta a punta con React, Next.js, Laravel y NestJS, cuidando rendimiento y calidad.",
+  },
+  {
+    title: "Desplegar e iterar",
+    description:
+      "Publico, mido y mejoro con feedback real, manteniendo el producto estable y en evolución.",
+  },
+];
+
 export default function HomePage() {
   return (
     <main id="contenido">
@@ -433,6 +456,32 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section className="section" id="proceso" aria-labelledby="process-title">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Cómo trabajo"
+            title={<span id="process-title">De la idea al despliegue</span>}
+            description="Un proceso claro para convertir problemas reales en productos que la gente quiera usar."
+          />
+          <ol className="process-grid">
+            {processSteps.map((step, index) => (
+              <li
+                className="process-step"
+                key={step.title}
+                data-reveal
+                style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}
+              >
+                <span className="process-number" aria-hidden="true">
+                  0{index + 1}
+                </span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

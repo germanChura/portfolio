@@ -42,6 +42,7 @@ export async function generateMetadata({
   return {
     title: project.name,
     description,
+    keywords: [...project.categories, ...project.stack],
     alternates: {
       canonical: `/proyectos/${project.slug}`,
     },
