@@ -4,99 +4,107 @@ import { JsonLd } from "@/components/JsonLd";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ArrowUpRight, Mail } from "@/components/icons";
-import { projects } from "@/lib/data";
+import { getContent } from "@/lib/content";
+import { getLang } from "@/lib/lang";
+import { getUi } from "@/lib/ui";
 import { siteConfig } from "@/lib/site";
 
-const title = "Proyectos";
-const description =
-  "Proyectos de German Chura: En Camino, Perdido, Wawa Aru, MARI para el Gobierno Regional de Puno y anuncios segmentados para la UNAP.";
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  const t = getUi(lang);
+  const description = t.projectsPage.description;
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "/proyectos",
-  },
-  openGraph: {
-    type: "website",
-    locale: "es_PE",
-    url: `${siteConfig.url}/proyectos`,
-    siteName: siteConfig.name,
-    title: `${title} | ${siteConfig.name}`,
+  return {
+    title: t.projectsPage.projects,
     description,
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: `${title} | ${siteConfig.name}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${title} | ${siteConfig.name}`,
-    description,
-    images: ["/og-image.png"],
-  },
-};
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CollectionPage",
-      name: `${title} | ${siteConfig.name}`,
-      description,
-      url: `${siteConfig.url}/proyectos`,
-      inLanguage: "es-PE",
-      isPartOf: {
-        "@id": `${siteConfig.url}/#website`,
-      },
-      mainEntity: {
-        "@type": "ItemList",
-        itemListElement: projects.map((project, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: project.name,
-          url: `${siteConfig.url}/proyectos/${project.slug}`,
-        })),
-      },
+    alternates: {
+      canonical: "/proyectos",
     },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Inicio", item: siteConfig.url },
+    openGraph: {
+      type: "website",
+      locale: lang === "en" ? "en_US" : "es_PE",
+      url: `${siteConfig.url}/proyectos`,
+      siteName: siteConfig.name,
+      title: `${t.projectsPage.projects} | ${siteConfig.name}`,
+      description,
+      images: [
         {
-          "@type": "ListItem",
-          position: 2,
-          name: "Proyectos",
-          item: `${siteConfig.url}/proyectos`,
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: `${t.projectsPage.projects} | ${siteConfig.name}`,
         },
       ],
     },
-  ],
-};
+    twitter: {
+      card: "summary_large_image",
+      title: `${t.projectsPage.projects} | ${siteConfig.name}`,
+      description,
+      images: ["/og-image.png"],
+    },
+  };
+}
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const lang = await getLang();
+  const t = getUi(lang);
+  const { projects } = getContent(lang);
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: `${t.projectsPage.projects} | ${siteConfig.name}`,
+        description: t.projectsPage.description,
+        url: `${siteConfig.url}/proyectos`,
+        inLanguage: lang === "en" ? "en" : "es-PE",
+        isPartOf: {
+          "@id": `${siteConfig.url}/#website`,
+        },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: projects.map((project, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: project.name,
+            url: `${siteConfig.url}/proyectos/${project.slug}`,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: t.projectsPage.home, item: siteConfig.url },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: t.projectsPage.projects,
+            item: `${siteConfig.url}/proyectos`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <main id="contenido">
       <section className="page-hero">
         <div className="container">
-          <nav className="breadcrumbs" aria-label="Migas de pan">
-            <Link href="/">Inicio</Link>
+          <nav className="breadcrumbs" aria-label="Breadcrumb">
+            <Link href="/">{t.projectsPage.home}</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">Proyectos</span>
+            <span aria-current="page">{t.projectsPage.projects}</span>
           </nav>
           <SectionHeading
             as="h1"
-            eyebrow="Portafolio"
-            title="Proyectos con propósito"
-            description="Una selección de productos web y móviles en los que he trabajado: marketplaces, apps de impacto social, sistemas públicos y plataformas institucionales."
+            eyebrow={t.projectsPage.eyebrow}
+            title={t.projectsPage.title}
+            description={t.projectsPage.description}
             reveal={false}
           />
           <p className="page-hero-meta">
-            {projects.length} proyectos · Puno, Perú · Trabajo remoto
+            {projects.length} {t.projectsPage.meta}
           </p>
         </div>
       </section>
@@ -110,6 +118,9 @@ export default function ProjectsPage() {
                 project={project}
                 headingLevel={2}
                 revealDelay={(index % 3) * 90}
+                viewLabel={t.projects.view}
+                techAria={t.projects.techAria}
+                linksAria={t.projects.linksAria}
               />
             ))}
           </div>
@@ -122,21 +133,18 @@ export default function ProjectsPage() {
             <div>
               <span className="section-eyebrow">
                 <span aria-hidden="true" />
-                Siguiente paso
+                {t.projectsPage.eyebrow}
               </span>
-              <h2>¿Tienes un proyecto en mente?</h2>
-              <p>
-                Cuéntame qué quieres construir. Puedo ayudarte con la parte web, móvil,
-                APIs y todo lo que hay entre medio.
-              </p>
+              <h2>{t.projectsPage.ctaTitle}</h2>
+              <p>{t.projectsPage.ctaText}</p>
             </div>
             <div className="page-cta-actions">
               <a className="button" href={`mailto:${siteConfig.email}`}>
                 <Mail aria-hidden="true" />
-                Escribirme
+                {t.projectsPage.ctaWrite}
               </a>
               <Link className="button button-ghost" href="/#contacto">
-                Ver contacto
+                {t.projectsPage.ctaContact}
                 <ArrowUpRight aria-hidden="true" />
               </Link>
             </div>

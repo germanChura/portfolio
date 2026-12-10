@@ -13,26 +13,32 @@ import {
   Mail,
   Sparkles,
 } from "@/components/icons";
-import { getProject, projects } from "@/lib/data";
+import { getContent } from "@/lib/content";
+import { getLang } from "@/lib/lang";
+import { getUi } from "@/lib/ui";
 import { siteConfig } from "@/lib/site";
+import { projects as baseProjects } from "@/lib/data";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return baseProjects.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const lang = await getLang();
+  const t = getUi(lang);
+  const { projects } = getContent(lang);
+  const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
     return {
-      title: "Proyecto no encontrado",
+      title: t.notFound.metaTitle,
     };
   }
 
@@ -75,7 +81,10 @@ export async function generateMetadata({
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const lang = await getLang();
+  const t = getUi(lang);
+  const { projects } = getContent(lang);
+  const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
     notFound();
@@ -137,10 +146,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <header className="project-hero">
           <div className="project-hero-glow" aria-hidden="true" data-parallax="0.08" />
           <div className="container">
-            <nav className="breadcrumbs" aria-label="Migas de pan">
-              <Link href="/">Inicio</Link>
+            <nav className="breadcrumbs" aria-label="Breadcrumb">
+              <Link href="/">{t.projectPage.home}</Link>
               <span aria-hidden="true">/</span>
-              <Link href="/proyectos">Proyectos</Link>
+              <Link href="/proyectos">{t.projectPage.projects}</Link>
               <span aria-hidden="true">/</span>
               <span aria-current="page">{project.name}</span>
             </nav>
@@ -160,7 +169,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <h1>{project.name}</h1>
                 <p className="project-tagline">{project.tagline}</p>
                 <p className="project-hero-summary">{project.summary}</p>
-                <ul className="tag-list" aria-label="Categorías del proyecto">
+                <ul className="tag-list" aria-label={t.projectPage.categoriesAria}>
                   {project.categories.map((category) => (
                     <li key={category}>{category}</li>
                   ))}
@@ -193,14 +202,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <div className="project-story" data-reveal>
               <span className="section-eyebrow">
                 <span aria-hidden="true" />
-                El proyecto
+                {t.projectPage.story}
               </span>
-              <h2>Cómo nació y qué construimos</h2>
+              <h2>{t.projectPage.storyTitle}</h2>
               {project.description.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
 
-              <h2>Lo que destaca</h2>
+              <h2>{t.projectPage.highlights}</h2>
               <ul className="highlight-list">
                 {project.highlights.map((highlight) => (
                   <li key={highlight}>
@@ -219,24 +228,24 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               style={{ "--reveal-delay": "100ms" } as CSSProperties}
             >
               <div className="project-facts">
-                <h2>Ficha del proyecto</h2>
+                <h2>{t.projectPage.facts}</h2>
                 <dl>
                   <div>
-                    <dt>Rol</dt>
+                    <dt>{t.projectPage.role}</dt>
                     <dd>{project.role}</dd>
                   </div>
                   <div>
-                    <dt>Periodo</dt>
+                    <dt>{t.projectPage.period}</dt>
                     <dd>{project.period}</dd>
                   </div>
                   <div>
-                    <dt>Estado</dt>
+                    <dt>{t.projectPage.status}</dt>
                     <dd>{project.status}</dd>
                   </div>
                   <div>
-                    <dt>Tecnologías y áreas</dt>
+                    <dt>{t.projectPage.tech}</dt>
                     <dd>
-                      <ul className="tag-list" aria-label="Tecnologías del proyecto">
+                      <ul className="tag-list" aria-label={t.projectPage.stackAria}>
                         {project.stack.map((item) => (
                           <li key={item}>{item}</li>
                         ))}
@@ -247,7 +256,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </div>
 
               <div className="project-sidebar-links">
-                <h2>Enlaces</h2>
+                <h2>{t.projectPage.links}</h2>
                 {project.links.length > 0 ? (
                   project.links.map((link) => (
                     <a
@@ -261,20 +270,17 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     </a>
                   ))
                 ) : (
-                  <p>
-                    Este proyecto es parte de mi experiencia profesional. Si quieres
-                    saber más, escríbeme.
-                  </p>
+                  <p>{t.projectPage.fallback}</p>
                 )}
                 <a href={`mailto:${siteConfig.email}`}>
                   <Mail aria-hidden="true" />
-                  Contactar sobre este proyecto
+                  {t.projectPage.contactAbout}
                 </a>
               </div>
 
               <Link className="back-link" href="/proyectos">
                 <ArrowLeft aria-hidden="true" />
-                Todos los proyectos
+                {t.projectPage.all}
               </Link>
             </aside>
           </div>
@@ -288,7 +294,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <Link href={`/proyectos/${previousProject.slug}`} className="project-pagination-link">
             <span>
               <ArrowLeft aria-hidden="true" />
-              Proyecto anterior
+              {t.projectPage.prev}
             </span>
             <strong>{previousProject.name}</strong>
             <small>{previousProject.tagline}</small>
@@ -298,7 +304,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             className="project-pagination-link is-next"
           >
             <span>
-              Siguiente proyecto
+              {t.projectPage.next}
               <ArrowRight aria-hidden="true" />
             </span>
             <strong>{nextProject.name}</strong>

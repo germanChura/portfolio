@@ -24,16 +24,9 @@ import {
   Youtube,
   skillIcons,
 } from "@/components/icons";
-import {
-  certifications,
-  education,
-  experience,
-  languages,
-  projects,
-  skillGroups,
-  stats,
-  values,
-} from "@/lib/data";
+import { getContent } from "@/lib/content";
+import { getLang } from "@/lib/lang";
+import { getUi } from "@/lib/ui";
 import { siteConfig } from "@/lib/site";
 
 const techStack = [
@@ -51,30 +44,12 @@ const techStack = [
 
 const marqueeItems = [...techStack, ...techStack, ...techStack, ...techStack];
 
-const processSteps = [
-  {
-    title: "Descubrir",
-    description:
-      "Entiendo el problema, los usuarios y el objetivo real del producto antes de escribir código.",
-  },
-  {
-    title: "Diseñar",
-    description:
-      "Defino arquitectura, modelo de datos y flujos; valido con diagramas UML y prototipos.",
-  },
-  {
-    title: "Construir",
-    description:
-      "Desarrollo de punta a punta con React, Next.js, Laravel y NestJS, cuidando rendimiento y calidad.",
-  },
-  {
-    title: "Desplegar e iterar",
-    description:
-      "Publico, mido y mejoro con feedback real, manteniendo el producto estable y en evolución.",
-  },
-];
+export default async function HomePage() {
+  const lang = await getLang();
+  const t = getUi(lang);
+  const c = getContent(lang);
+  const location = lang === "en" ? "Puno, Peru" : siteConfig.location;
 
-export default function HomePage() {
   return (
     <main id="contenido">
       <section className="hero" aria-labelledby="hero-title">
@@ -85,38 +60,33 @@ export default function HomePage() {
           <div className="hero-copy">
             <span className="availability-pill">
               <span className="availability-dot" aria-hidden="true" />
-              Abierto a nuevos retos
+              {t.hero.availability}
             </span>
-            <p className="hero-kicker">Hola, soy</p>
+            <p className="hero-kicker">{t.hero.kicker}</p>
             <h1 id="hero-title">
               German <span>Chura</span>
             </h1>
             <p className="hero-role">
-              Desarrollador Full Stack <span aria-hidden="true">·</span> Puno, Perú
+              {t.hero.role} <span aria-hidden="true">·</span> {location}
             </p>
-            <p className="hero-description">
-              Soy <strong>German Oliver Chura Condori</strong>, egresado de Ingeniería de Sistemas y
-              desarrollador full stack. Construyo productos web y móviles con React,
-              Next.js, Laravel y NestJS, con foco en impacto social, rendimiento y
-              experiencias que la gente quiera usar.
-            </p>
+            <p className="hero-description">{t.hero.description}</p>
             <div className="hero-actions">
               <Link className="button" href="#proyectos">
-                Explorar proyectos
+                {t.hero.ctaProjects}
                 <ArrowRight aria-hidden="true" />
               </Link>
               <a className="button button-ghost" href={`mailto:${siteConfig.email}`}>
                 <Mail aria-hidden="true" />
-                Hablemos
+                {t.hero.ctaTalk}
               </a>
-              <CvModal className="button button-ghost" />
+              <CvModal className="button button-ghost" lang={lang} />
             </div>
-            <div className="hero-social" aria-label="Perfiles profesionales">
+            <div className="hero-social" aria-label={t.hero.socialAria}>
               <a
                 href={siteConfig.links.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="LinkedIn de German Chura"
+                aria-label="LinkedIn"
               >
                 <Linkedin aria-hidden="true" />
                 LinkedIn
@@ -125,7 +95,7 @@ export default function HomePage() {
                 href={siteConfig.links.github}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="GitHub de German Chura"
+                aria-label="GitHub"
               >
                 <Github aria-hidden="true" />
                 GitHub
@@ -134,7 +104,7 @@ export default function HomePage() {
                 href={siteConfig.links.youtube}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="YouTube de German Chura"
+                aria-label="YouTube"
               >
                 <Youtube aria-hidden="true" />
                 YouTube
@@ -143,10 +113,10 @@ export default function HomePage() {
                 href={siteConfig.links.perdido}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Perdido App, descargar en Google Play"
+                aria-label={t.hero.perdidoApp}
               >
                 <Download aria-hidden="true" />
-                Perdido App
+                {t.hero.perdidoApp}
               </a>
             </div>
           </div>
@@ -158,7 +128,7 @@ export default function HomePage() {
               <div className="portrait-frame">
                 <Image
                   src="/german-chura.jpg"
-                  alt="Retrato de German Chura, desarrollador full stack en Puno, Perú"
+                  alt="German Chura"
                   width={460}
                   height={460}
                   priority
@@ -169,7 +139,7 @@ export default function HomePage() {
                 <div className="portrait-gradient" aria-hidden="true" />
                 <div className="portrait-tag">
                   <MapPin aria-hidden="true" />
-                  Puno, Perú
+                  {location}
                 </div>
               </div>
               <span className="floating-chip chip-react">React</span>
@@ -184,16 +154,16 @@ export default function HomePage() {
             <div className="hero-note">
               <Code aria-hidden="true" />
               <div>
-                <strong>Producto + código</strong>
-                <span>De la idea al despliegue.</span>
+                <strong>{t.hero.noteTitle}</strong>
+                <span>{t.hero.noteText}</span>
               </div>
             </div>
           </div>
         </div>
 
         <div className="container">
-          <dl className="hero-stats" aria-label="Logros y experiencia">
-            {stats.map((stat, index) => {
+          <dl className="hero-stats" aria-label={t.hero.statsAria}>
+            {c.stats.map((stat, index) => {
               const numeric = /^(\d+)(.*)$/.exec(stat.value);
 
               return (
@@ -216,7 +186,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="tech-marquee" aria-label="Tecnologías principales">
+      <div className="tech-marquee" aria-label={t.hero.techAria}>
         <div className="tech-marquee-track">
           {marqueeItems.map((tech, index) => (
             <span
@@ -241,34 +211,23 @@ export default function HomePage() {
         <div className="container about-grid">
           <div>
             <SectionHeading
-              eyebrow="Sobre mí"
+              eyebrow={t.about.eyebrow}
               title={
                 <span id="about-title">
-                  Tecnología con propósito,
-                  <br />
-                  producto a medida.
+                  {t.about.title.split("\n").map((line, index) => (
+                    <span key={index}>
+                      {index > 0 ? <br /> : null}
+                      {line}
+                    </span>
+                  ))}
                 </span>
               }
-              description="Me muevo entre el producto y el código: entender el problema, diseñar una solución y construirla de punta a punta."
+              description={t.about.description}
             />
             <div className="about-copy" data-reveal style={{ "--reveal-delay": "80ms" } as CSSProperties}>
-              <p className="lead">
-                Soy <strong>German Oliver Chura Condori</strong>, egresado de Ingeniería de Sistemas de la Universidad Nacional del Altiplano. Me apasiona construir
-                software que resuelva problemas reales y acerque oportunidades a más
-                personas.
-              </p>
-              <p>
-                Actualmente desarrollo <strong>En Camino</strong>, un marketplace que
-                conecta emprendedores locales de Perú con nuevos clientes. Antes trabajé
-                en Netsolutions Peru, el Gobierno Regional de Puno y la UNAP, y lideré{" "}
-                <strong>Perdido Tech</strong>, la app con la que llegamos al Top 30 de la
-                Huawei Developer Competition en Latinoamérica.
-              </p>
-              <p>
-                También participé en <strong>Hack Aru</strong>, la primera hackathon de
-                Puno, donde construimos Wawa Aru, una web de minijuegos para aprender
-                aimara que obtuvo el segundo lugar.
-              </p>
+              <p className="lead">{t.about.lead}</p>
+              <p>{t.about.p2}</p>
+              <p>{t.about.p3}</p>
             </div>
             <blockquote
               className="about-quote"
@@ -276,17 +235,13 @@ export default function HomePage() {
               style={{ "--reveal-delay": "160ms" } as CSSProperties}
             >
               <Quote aria-hidden="true" />
-              <p>
-                “Me considero una persona entusiasta por mejorar el mundo. Sé que las
-                bases de estas mejoras son la educación, la disciplina y el trabajo
-                multidisciplinario.”
-              </p>
-              <footer>Mi perfil de LinkedIn</footer>
+              <p>{t.about.quote}</p>
+              <footer>{t.about.quoteFooter}</footer>
             </blockquote>
           </div>
 
           <div className="values-list">
-            {values.map((value, index) => (
+            {c.values.map((value, index) => (
               <article
                 className="value-card"
                 key={value.title}
@@ -308,13 +263,10 @@ export default function HomePage() {
               <span className="value-icon" aria-hidden="true">
                 <Briefcase />
               </span>
-              <h3>Actualmente</h3>
-              <p>
-                Desarrollo full stack en <strong>En Camino</strong> y software para
-                clientes en <strong>Netsolutions Peru</strong>.
-              </p>
+              <h3>{t.about.current}</h3>
+              <p>{t.about.currentText}</p>
               <a href={siteConfig.links.encamino} target="_blank" rel="noreferrer">
-                Ver En Camino
+                {t.about.currentLink}
                 <ArrowUpRight aria-hidden="true" />
               </a>
             </article>
@@ -325,12 +277,12 @@ export default function HomePage() {
       <section className="section section-alt" id="experiencia" aria-labelledby="experience-title">
         <div className="container">
           <SectionHeading
-            eyebrow="Experiencia"
-            title={<span id="experience-title">Dónde he construido</span>}
-            description="Más de dos años trabajando en productos web y móviles, en equipos remotos, el sector público y proyectos propios."
+            eyebrow={t.experience.eyebrow}
+            title={<span id="experience-title">{t.experience.title}</span>}
+            description={t.experience.description}
           />
           <div className="timeline" data-timeline>
-            {experience.map((item, index) => (
+            {c.experience.map((item, index) => (
               <article
                 className="timeline-item"
                 key={`${item.company}-${item.period}`}
@@ -345,7 +297,7 @@ export default function HomePage() {
                     <span className="timeline-period">
                       <Calendar aria-hidden="true" />
                       {item.period}
-                      {item.current ? <span className="current-badge">Actual</span> : null}
+                      {item.current ? <span className="current-badge">{t.experience.current}</span> : null}
                     </span>
                     <span className="timeline-location">{item.location}</span>
                   </div>
@@ -361,7 +313,7 @@ export default function HomePage() {
                     )}
                   </p>
                   <p className="timeline-description">{item.description}</p>
-                  <ul className="tag-list" aria-label={`Áreas de ${item.company}`}>
+                  <ul className="tag-list" aria-label={`${t.experience.areasAria} ${item.company}`}>
                     {item.tags.map((tag) => (
                       <li key={tag}>{tag}</li>
                     ))}
@@ -377,9 +329,9 @@ export default function HomePage() {
         <div className="container">
           <div className="section-heading-row">
             <SectionHeading
-              eyebrow="Proyectos"
-              title={<span id="projects-title">Cosas que he construido</span>}
-              description="Productos con impacto social, plataformas para emprendedores y sistemas que resuelven problemas concretos."
+              eyebrow={t.projects.eyebrow}
+              title={<span id="projects-title">{t.projects.title}</span>}
+              description={t.projects.description}
             />
             <Link
               className="text-link projects-all-link"
@@ -387,17 +339,20 @@ export default function HomePage() {
               data-reveal
               style={{ "--reveal-delay": "120ms" } as CSSProperties}
             >
-              Ver todos los proyectos
+              {t.projects.all}
               <ArrowUpRight aria-hidden="true" />
             </Link>
           </div>
           <div className="project-grid">
-            {projects.map((project, index) => (
+            {c.projects.map((project, index) => (
               <ProjectCard
                 key={project.slug}
                 project={project}
                 featured={index === 0}
                 revealDelay={index * 90}
+                viewLabel={t.projects.view}
+                techAria={t.projects.techAria}
+                linksAria={t.projects.linksAria}
               />
             ))}
           </div>
@@ -407,12 +362,12 @@ export default function HomePage() {
       <section className="section section-alt" id="stack" aria-labelledby="stack-title">
         <div className="container">
           <SectionHeading
-            eyebrow="Stack"
-            title={<span id="stack-title">Herramientas con las que trabajo</span>}
-            description="Un stack versátil para construir productos completos, desde la interfaz hasta la base de datos."
+            eyebrow={t.stack.eyebrow}
+            title={<span id="stack-title">{t.stack.title}</span>}
+            description={t.stack.description}
           />
           <div className="skills-grid">
-            {skillGroups.map((group, index) => {
+            {c.skillGroups.map((group, index) => {
               const Icon = skillIcons[group.icon];
               return (
                 <article
@@ -426,7 +381,7 @@ export default function HomePage() {
                   </span>
                   <h3>{group.title}</h3>
                   <p>{group.description}</p>
-                  <ul className="tag-list" aria-label={`Tecnologías de ${group.title}`}>
+                  <ul className="tag-list" aria-label={`${t.stack.techAria} ${group.title}`}>
                     {group.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -445,12 +400,12 @@ export default function HomePage() {
                 <Globe />
               </span>
               <div>
-                <h3>Idiomas</h3>
-                <p>Español nativo, quechua básico, inglés B1 y portugués básico.</p>
+                <h3>{t.stack.languagesTitle}</h3>
+                <p>{t.stack.languagesDesc}</p>
               </div>
             </div>
             <ul className="languages-list">
-              {languages.map((language) => (
+              {c.languages.map((language) => (
                 <li key={language.name}>
                   <span>{language.name}</span>
                   <strong>{language.level}</strong>
@@ -464,12 +419,12 @@ export default function HomePage() {
       <section className="section" id="proceso" aria-labelledby="process-title">
         <div className="container">
           <SectionHeading
-            eyebrow="Cómo trabajo"
-            title={<span id="process-title">De la idea al despliegue</span>}
-            description="Un proceso claro para convertir problemas reales en productos que la gente quiera usar."
+            eyebrow={t.process.eyebrow}
+            title={<span id="process-title">{t.process.title}</span>}
+            description={t.process.description}
           />
           <ol className="process-grid">
-            {processSteps.map((step, index) => (
+            {t.process.steps.map((step, index) => (
               <li
                 className="process-step"
                 key={step.title}
@@ -490,13 +445,13 @@ export default function HomePage() {
       <section className="section" id="formacion" aria-labelledby="education-title">
         <div className="container">
           <SectionHeading
-            eyebrow="Formación"
-            title={<span id="education-title">Educación y certificaciones</span>}
-            description="Una base académica exigente y aprendizaje continuo fuera del aula."
+            eyebrow={t.education.eyebrow}
+            title={<span id="education-title">{t.education.title}</span>}
+            description={t.education.description}
           />
           <div className="education-grid">
             <div className="education-list">
-              {education.map((item, index) => (
+              {c.education.map((item, index) => (
                 <article
                   className="education-card"
                   key={item.institution}
@@ -529,10 +484,10 @@ export default function HomePage() {
                 <span className="skill-icon" aria-hidden="true">
                   <Code />
                 </span>
-                <h3>Certificaciones</h3>
+                <h3>{t.education.certifications}</h3>
               </div>
               <ul className="certifications-list">
-                {certifications.map((certification) => (
+                {c.certifications.map((certification) => (
                   <li key={certification.name}>
                     <span className="certification-check" aria-hidden="true">
                       <Check />
@@ -548,7 +503,7 @@ export default function HomePage() {
                         href={certification.href}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`Ver certificado de ${certification.name}`}
+                        aria-label={`${t.education.certAria} ${certification.name}`}
                       >
                         <ArrowUpRight aria-hidden="true" />
                       </a>
@@ -558,12 +513,7 @@ export default function HomePage() {
               </ul>
               <div className="certifications-note">
                 <GraduationCap aria-hidden="true" />
-                <p>
-                  También fui seleccionado entre los{" "}
-                  <strong>Top 30 de Seeds for the Future 2024</strong> de Huawei en Perú y
-                  participé como organizador y ponente en talleres de programación lógica
-                  para niños con Code.org.
-                </p>
+                <p>{t.education.note}</p>
               </div>
             </div>
           </div>
@@ -575,16 +525,16 @@ export default function HomePage() {
           <div className="contact-panel" data-reveal>
             <div className="contact-copy">
               <SectionHeading
-                eyebrow="Contacto"
-                title={<span id="contact-title">¿Construimos algo juntos?</span>}
-                description="Tengo experiencia construyendo productos desde cero y colaborando con equipos remotos. Si buscas un desarrollador full stack para tu equipo o proyecto, hablemos."
+                eyebrow={t.contact.eyebrow}
+                title={<span id="contact-title">{t.contact.title}</span>}
+                description={t.contact.description}
               />
               <a className="contact-email" href={`mailto:${siteConfig.email}`}>
                 <span className="contact-email-icon" aria-hidden="true">
                   <Mail />
                 </span>
                 <span>
-                  <small>Escríbeme</small>
+                  <small>{t.contact.writeMe}</small>
                   {siteConfig.email}
                 </span>
                 <ArrowUpRight aria-hidden="true" />
@@ -594,7 +544,7 @@ export default function HomePage() {
                   href={siteConfig.links.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="LinkedIn de German Chura"
+                  aria-label="LinkedIn"
                 >
                   <Linkedin aria-hidden="true" />
                   LinkedIn
@@ -603,7 +553,7 @@ export default function HomePage() {
                   href={siteConfig.links.github}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="GitHub de German Chura"
+                  aria-label="GitHub"
                 >
                   <Github aria-hidden="true" />
                   GitHub
@@ -612,19 +562,19 @@ export default function HomePage() {
                   href={siteConfig.links.youtube}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="YouTube de German Chura"
+                  aria-label="YouTube"
                 >
                   <Youtube aria-hidden="true" />
                   YouTube
                 </a>
                 <span>
                   <MapPin aria-hidden="true" />
-                  {siteConfig.location} · Remoto
+                  {location} · {t.contact.remote}
                 </span>
               </div>
             </div>
             <div className="contact-form-wrap">
-              <ContactForm />
+              <ContactForm lang={lang} />
             </div>
           </div>
         </div>

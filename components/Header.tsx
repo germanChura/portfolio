@@ -4,12 +4,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/site";
+import type { Lang } from "@/lib/lang";
+import { getUi } from "@/lib/ui";
 import { ArrowUpRight, Close, Menu } from "./icons";
 import { ThemeToggle } from "./ThemeToggle";
+import { LanguageToggle } from "./LanguageToggle";
 
 const sectionIds = siteConfig.nav.map((item) => item.href.split("#")[1]).filter(Boolean);
 
-export function Header() {
+export function Header({ lang }: { lang: Lang }) {
+  const t = getUi(lang);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -86,12 +90,12 @@ export function Header() {
           </span>
           <span className="brand-copy">
             <strong>German Chura</strong>
-            <span>Full Stack Developer</span>
+            <span>{t.header.role}</span>
           </span>
         </Link>
 
         <nav className="desktop-nav" aria-label="Navegación principal">
-          {siteConfig.nav.map((item) => {
+          {t.nav.map((item) => {
             const hash = `#${item.href.split("#")[1]}`;
             const active = activeSection === hash;
 
@@ -109,15 +113,16 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
-          <ThemeToggle />
+          <LanguageToggle lang={lang} />
+          <ThemeToggle lang={lang} />
           <a className="button button-small header-cta" href={`mailto:${siteConfig.email}`}>
-            Hablemos
+            {t.header.cta}
             <ArrowUpRight aria-hidden="true" />
           </a>
           <button
             type="button"
             className="menu-toggle"
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-label={open ? t.header.menuClose : t.header.menuOpen}
             aria-expanded={open}
             aria-controls="mobile-navigation"
             onClick={() => setOpen((value) => !value)}
@@ -130,7 +135,7 @@ export function Header() {
       {open ? (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Navegación móvil">
           <div className="mobile-nav-inner container">
-            {siteConfig.nav.map((item, index) => {
+            {t.nav.map((item, index) => {
               const hash = `#${item.href.split("#")[1]}`;
               const active = activeSection === hash;
 
@@ -153,7 +158,7 @@ export function Header() {
               href={`mailto:${siteConfig.email}`}
               onClick={() => setOpen(false)}
             >
-              Escribirme
+              {t.header.mobileCta}
               <ArrowUpRight aria-hidden="true" />
             </a>
           </div>

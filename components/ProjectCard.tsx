@@ -9,6 +9,9 @@ type ProjectCardProps = {
   featured?: boolean;
   headingLevel?: 2 | 3;
   revealDelay?: number;
+  viewLabel?: string;
+  techAria?: string;
+  linksAria?: string;
 };
 
 export function ProjectCard({
@@ -16,6 +19,9 @@ export function ProjectCard({
   featured = false,
   headingLevel = 3,
   revealDelay = 0,
+  viewLabel = "Ver proyecto",
+  techAria = "Tecnologías y categorías",
+  linksAria = "Enlaces de",
 }: ProjectCardProps) {
   const Heading = `h${headingLevel}` as "h2" | "h3";
 
@@ -34,19 +40,19 @@ export function ProjectCard({
           </div>
           <Heading>{project.name}</Heading>
           <p>{project.summary}</p>
-          <ul className="tag-list" aria-label="Tecnologías y categorías">
+          <ul className="tag-list" aria-label={techAria}>
             {project.stack.slice(0, 4).map((tag) => (
               <li key={tag}>{tag}</li>
             ))}
           </ul>
           <span className="project-cta">
-            Ver proyecto
+            {viewLabel}
             <ArrowUpRight aria-hidden="true" />
           </span>
         </div>
       </Link>
       {project.links.length > 0 ? (
-        <div className="project-card-links" aria-label={`Enlaces de ${project.name}`}>
+        <div className="project-card-links" aria-label={`${linksAria} ${project.name}`}>
           {project.links.map((link) => (
             <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
               {link.label}

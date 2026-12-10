@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { Lang } from "@/lib/lang";
+import { getUi } from "@/lib/ui";
 import { Moon, Sun } from "./icons";
 
 const STORAGE_KEY = "theme";
@@ -25,7 +27,7 @@ function applyTheme(theme: Theme) {
   document.documentElement.style.colorScheme = theme;
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ lang }: { lang: Lang }) {
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
@@ -65,7 +67,8 @@ export function ThemeToggle() {
     }
   };
 
-  const label = theme === "dark" ? "Activar tema claro" : "Activar tema oscuro";
+  const t = getUi(lang);
+  const label = theme === "dark" ? t.theme.toLight : t.theme.toDark;
 
   return (
     <button

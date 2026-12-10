@@ -7,6 +7,7 @@ import { ScrollEffects } from "@/components/ScrollEffects";
 import { SciFiBackdrop } from "@/components/SciFiBackdrop";
 import { ScrollCompanion } from "@/components/ScrollCompanion";
 import { siteConfig } from "@/lib/site";
+import { getLang } from "@/lib/lang";
 import "./globals.css";
 import "./scifi.css";
 
@@ -111,6 +112,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const dynamic = "force-dynamic";
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -209,23 +212,29 @@ const structuredData = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const lang = await getLang();
+
   return (
-    <html lang="es" suppressHydrationWarning className={`${inter.variable} ${sora.variable}`}>
+    <html
+      lang={lang}
+      suppressHydrationWarning
+      className={`${inter.variable} ${sora.variable}`}
+    >
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <SciFiBackdrop />
         <div className="scroll-progress" aria-hidden="true" />
         <a className="skip-link" href="#contenido">
-          Saltar al contenido
+          {lang === "en" ? "Skip to content" : "Saltar al contenido"}
         </a>
-        <Header />
+        <Header lang={lang} />
         {children}
-        <Footer />
+        <Footer lang={lang} />
         <ScrollEffects />
         <ScrollCompanion className="scroll-companion" />
         <JsonLd data={structuredData} />

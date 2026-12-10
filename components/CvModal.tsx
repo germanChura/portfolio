@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import type { Lang } from "@/lib/lang";
+import { getUi } from "@/lib/ui";
 import { Close } from "./icons";
 
 const versions = [
@@ -9,15 +11,16 @@ const versions = [
   { id: "en", label: "English", href: "/cv/german-chura-cv-en.pdf" },
 ] as const;
 
-type Lang = (typeof versions)[number]["id"];
+type Lang2 = (typeof versions)[number]["id"];
 
-export function CvModal({ className }: { className?: string }) {
+export function CvModal({ className, lang }: { className?: string; lang: Lang }) {
+  const t = getUi(lang);
   const [open, setOpen] = useState(false);
-  const [lang, setLang] = useState<Lang>("es");
+  const [lang2, setLang2] = useState<Lang2>(lang);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  const current = versions.find((v) => v.id === lang) ?? versions[0];
+  const current = versions.find((v) => v.id === lang2) ?? versions[0];
 
   useEffect(() => {
     if (!open) return;
@@ -51,7 +54,7 @@ export function CvModal({ className }: { className?: string }) {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
       >
-        Ver CV
+        {t.cv.trigger}
       </button>
 
       {open && typeof document !== "undefined"
@@ -71,16 +74,16 @@ export function CvModal({ className }: { className?: string }) {
               >
                 <div className="cv-modal-header">
                   <div className="cv-modal-heading">
-                    <h2 id="cv-modal-title">Currículum</h2>
-                    <div className="cv-modal-tabs" role="tablist" aria-label="Idioma del CV">
+                    <h2 id="cv-modal-title">{t.cv.title}</h2>
+                    <div className="cv-modal-tabs" role="tablist" aria-label={t.lang.label}>
                       {versions.map((version) => (
                         <button
                           key={version.id}
                           type="button"
                           role="tab"
-                          aria-selected={lang === version.id}
-                          className={lang === version.id ? "is-active" : undefined}
-                          onClick={() => setLang(version.id)}
+                          aria-selected={lang2 === version.id}
+                          className={lang2 === version.id ? "is-active" : undefined}
+                          onClick={() => setLang2(version.id)}
                         >
                           {version.label}
                         </button>
@@ -92,26 +95,24 @@ export function CvModal({ className }: { className?: string }) {
                     ref={closeRef}
                     className="cv-modal-close"
                     onClick={close}
-                    aria-label="Cerrar"
+                    aria-label={t.cv.close}
                   >
                     <Close aria-hidden="true" />
                   </button>
                 </div>
 
-                <p className="cv-modal-hint">
-                  Usa los controles del visor para hacer zoom o desplazarte.
-                </p>
+                <p className="cv-modal-hint">{t.cv.hint}</p>
 
                 <iframe
-                  key={lang}
+                  key={lang2}
                   className="cv-modal-frame"
                   src={current.href}
-                  title={`Currículum de German Chura (${current.label})`}
+                  title={`${t.cv.title} — German Chura (${current.label})`}
                 />
 
                 <div className="cv-modal-footer">
                   <a className="button button-ghost button-small" href={current.href} download>
-                    Descargar PDF
+                    {t.cv.download}
                   </a>
                   <a
                     className="button button-small"
@@ -119,7 +120,7 @@ export function CvModal({ className }: { className?: string }) {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Abrir en pestaña
+                    {t.cv.openTab}
                   </a>
                 </div>
               </div>
