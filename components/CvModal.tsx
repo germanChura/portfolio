@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Close } from "./icons";
 
 const versions = [
@@ -53,72 +54,79 @@ export function CvModal({ className }: { className?: string }) {
         Ver CV
       </button>
 
-      {open ? (
-        <div
-          className="cv-modal-overlay"
-          role="presentation"
-          onClick={(event) => {
-            if (event.target === event.currentTarget) close();
-          }}
-        >
-          <div
-            className="cv-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="cv-modal-title"
-          >
-            <div className="cv-modal-header">
-              <div className="cv-modal-heading">
-                <h2 id="cv-modal-title">Currículum</h2>
-                <div className="cv-modal-tabs" role="tablist" aria-label="Idioma del CV">
-                  {versions.map((version) => (
-                    <button
-                      key={version.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={lang === version.id}
-                      className={lang === version.id ? "is-active" : undefined}
-                      onClick={() => setLang(version.id)}
-                    >
-                      {version.label}
-                    </button>
-                  ))}
+      {open && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              className="cv-modal-overlay"
+              role="presentation"
+              onClick={(event) => {
+                if (event.target === event.currentTarget) close();
+              }}
+            >
+              <div
+                className="cv-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="cv-modal-title"
+              >
+                <div className="cv-modal-header">
+                  <div className="cv-modal-heading">
+                    <h2 id="cv-modal-title">Currículum</h2>
+                    <div className="cv-modal-tabs" role="tablist" aria-label="Idioma del CV">
+                      {versions.map((version) => (
+                        <button
+                          key={version.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={lang === version.id}
+                          className={lang === version.id ? "is-active" : undefined}
+                          onClick={() => setLang(version.id)}
+                        >
+                          {version.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    ref={closeRef}
+                    className="cv-modal-close"
+                    onClick={close}
+                    aria-label="Cerrar"
+                  >
+                    <Close aria-hidden="true" />
+                  </button>
+                </div>
+
+                <p className="cv-modal-hint">
+                  Usa los controles del visor para hacer zoom o desplazarte.
+                </p>
+
+                <iframe
+                  key={lang}
+                  className="cv-modal-frame"
+                  src={current.href}
+                  title={`Currículum de German Chura (${current.label})`}
+                />
+
+                <div className="cv-modal-footer">
+                  <a className="button button-ghost button-small" href={current.href} download>
+                    Descargar PDF
+                  </a>
+                  <a
+                    className="button button-small"
+                    href={current.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Abrir en pestaña
+                  </a>
                 </div>
               </div>
-              <button
-                type="button"
-                ref={closeRef}
-                className="cv-modal-close"
-                onClick={close}
-                aria-label="Cerrar"
-              >
-                <Close aria-hidden="true" />
-              </button>
-            </div>
-
-            <iframe
-              key={lang}
-              className="cv-modal-frame"
-              src={current.href}
-              title={`Currículum de German Chura (${current.label})`}
-            />
-
-            <div className="cv-modal-footer">
-              <a className="button button-ghost button-small" href={current.href} download>
-                Descargar PDF
-              </a>
-              <a
-                className="button button-small"
-                href={current.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Abrir en pestaña
-              </a>
-            </div>
-          </div>
-        </div>
-      ) : null}
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }
