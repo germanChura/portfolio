@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ContactForm } from "@/components/ContactForm";
+import { CvModal } from "@/components/CvModal";
 import { HoloCore } from "@/components/HoloCore";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -108,6 +109,7 @@ export default function HomePage() {
                 <Mail aria-hidden="true" />
                 Hablemos
               </a>
+              <CvModal className="button button-ghost" />
             </div>
             <div className="hero-social" aria-label="Perfiles profesionales">
               <a
