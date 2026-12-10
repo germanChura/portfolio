@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ContactForm } from "@/components/ContactForm";
+import { HoloCore } from "@/components/HoloCore";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
@@ -70,7 +71,7 @@ export default function HomePage() {
               Desarrollador Full Stack <span aria-hidden="true">·</span> Puno, Perú
             </p>
             <p className="hero-description">
-              Soy <strong>German Oliver Chura Condori</strong>, ingeniero de sistemas y
+              Soy <strong>German Oliver Chura Condori</strong>, egresado de Ingeniería de Sistemas y
               desarrollador full stack. Construyo productos web y móviles con React,
               Next.js, Laravel y NestJS, con foco en impacto social, rendimiento y
               experiencias que la gente quiera usar.
@@ -127,6 +128,7 @@ export default function HomePage() {
 
           <div className="hero-visual">
             <div className="portrait-shell">
+              <HoloCore className="hero-holo" />
               <div className="portrait-ring" aria-hidden="true" />
               <div className="portrait-frame">
                 <Image
@@ -226,8 +228,7 @@ export default function HomePage() {
             />
             <div className="about-copy" data-reveal style={{ "--reveal-delay": "80ms" } as CSSProperties}>
               <p className="lead">
-                Soy <strong>German Oliver Chura Condori</strong>, ingeniero de sistemas
-                egresado de la Universidad Nacional del Altiplano. Me apasiona construir
+                Soy <strong>German Oliver Chura Condori</strong>, egresado de Ingeniería de Sistemas de la Universidad Nacional del Altiplano. Me apasiona construir
                 software que resuelva problemas reales y acerque oportunidades a más
                 personas.
               </p>

@@ -4,8 +4,11 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { ScrollEffects } from "@/components/ScrollEffects";
+import { SciFiBackdrop } from "@/components/SciFiBackdrop";
+import { ScrollCompanion } from "@/components/ScrollCompanion";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
+import "./scifi.css";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -41,7 +44,7 @@ export const metadata: Metadata = {
     "German Oliver Chura Condori",
     "desarrollador full stack Puno",
     "desarrollador web Puno",
-    "ingeniero de sistemas Puno",
+    "egresado de ingeniería de sistemas Puno",
     "React",
     "Next.js",
     "Laravel",
@@ -215,6 +218,7 @@ export default function RootLayout({
     <html lang="es" suppressHydrationWarning className={`${inter.variable} ${sora.variable}`}>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <SciFiBackdrop />
         <div className="scroll-progress" aria-hidden="true" />
         <a className="skip-link" href="#contenido">
           Saltar al contenido
@@ -223,6 +227,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <ScrollEffects />
+        <ScrollCompanion className="scroll-companion" />
         <JsonLd data={structuredData} />
       </body>
     </html>
