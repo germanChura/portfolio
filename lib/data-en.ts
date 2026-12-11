@@ -32,7 +32,7 @@ export const experience: Experience[] = [
   {
     role: "Full Stack Developer",
     company: "En Camino",
-    period: "Present",
+    period: "2025 — Present",
     location: "Puno, Peru · Remote",
     description:
       "Building a local commerce platform that brings together entrepreneurs, stores and products from Peru. Catalog, store map, cart and registration flows for deliveries and corner stores.",

@@ -83,7 +83,7 @@ export const experience: Experience[] = [
   {
     role: "Desarrollador Full Stack",
     company: "En Camino",
-    period: "Actualidad",
+    period: "2025 — Actualidad",
     location: "Puno, Perú · Remoto",
     description:
       "Desarrollo de una plataforma de comercio local que reúne emprendedores, tiendas y productos de Perú. Catálogo, mapa de tiendas, carrito y flujos de registro para deliverys y bodegas.",

@@ -297,7 +297,6 @@ export default async function HomePage() {
                     <span className="timeline-period">
                       <Calendar aria-hidden="true" />
                       {item.period}
-                      {item.current ? <span className="current-badge">{t.experience.current}</span> : null}
                     </span>
                     <span className="timeline-location">{item.location}</span>
                   </div>

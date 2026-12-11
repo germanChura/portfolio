@@ -94,7 +94,7 @@ export function Header({ lang }: { lang: Lang }) {
           </span>
         </Link>
 
-        <nav className="desktop-nav" aria-label="Navegación principal">
+        <nav className="desktop-nav" aria-label={lang === "en" ? "Main navigation" : "Navegación principal"}>
           {t.nav.map((item) => {
             const hash = `#${item.href.split("#")[1]}`;
             const active = activeSection === hash;
@@ -133,7 +133,7 @@ export function Header({ lang }: { lang: Lang }) {
       </div>
 
       {open ? (
-        <nav id="mobile-navigation" className="mobile-nav" aria-label="Navegación móvil">
+        <nav id="mobile-navigation" className="mobile-nav" aria-label={lang === "en" ? "Mobile navigation" : "Navegación móvil"}>
           <div className="mobile-nav-inner container">
             {t.nav.map((item, index) => {
               const hash = `#${item.href.split("#")[1]}`;

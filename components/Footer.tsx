@@ -95,7 +95,7 @@ export function Footer({ lang }: { lang: Lang }) {
           </a>
           <span>
             <MapPin aria-hidden="true" />
-            {siteConfig.location}
+            {lang === "en" ? "Puno, Peru" : siteConfig.location}
           </span>
           <a
             href={siteConfig.links.linkedin}
