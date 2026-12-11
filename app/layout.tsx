@@ -235,7 +235,7 @@ export default async function RootLayout({
         <Header lang={lang} />
         {children}
         <Footer lang={lang} />
-        <ScrollEffects />
+        <ScrollEffects lang={lang} />
         <ScrollCompanion className="scroll-companion" />
         <JsonLd data={structuredData} />
       </body>

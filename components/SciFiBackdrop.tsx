@@ -19,11 +19,14 @@ export function SciFiBackdrop() {
     if (reduce || coarse) return;
 
     let frame = 0;
+    let lastPaint = 0;
     let targetX = 50;
     let targetY = 28;
 
-    const paint = () => {
+    const paint = (now: number) => {
       frame = 0;
+      if (now - lastPaint < 40) return;
+      lastPaint = now;
       el.style.setProperty("--mx", `${targetX.toFixed(2)}%`);
       el.style.setProperty("--my", `${targetY.toFixed(2)}%`);
     };

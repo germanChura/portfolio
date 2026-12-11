@@ -23,7 +23,7 @@ function animateCount(element: HTMLElement) {
   requestAnimationFrame(tick);
 }
 
-export function ScrollEffects() {
+export function ScrollEffects({ lang }: { lang: string }) {
   const pathname = usePathname();
   const [showTop, setShowTop] = useState(false);
 
@@ -121,7 +121,7 @@ export function ScrollEffects() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [pathname]);
+  }, [pathname, lang]);
 
   const scrollToTop = () => {
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches

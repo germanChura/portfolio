@@ -42,7 +42,7 @@ const techStack = [
   { name: "Angular", icon: "angular" },
 ];
 
-const marqueeItems = [...techStack, ...techStack, ...techStack, ...techStack];
+const marqueeItems = [...techStack, ...techStack];
 
 export default async function HomePage() {
   const lang = await getLang();

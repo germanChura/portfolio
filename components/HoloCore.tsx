@@ -59,7 +59,7 @@ export function HoloCore({ className }: { className?: string }) {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const points = makeSphere(540);
+    const points = makeSphere(500);
     const parallels = [-60, -30, 0, 30, 60].map((l) => makeParallel(l));
     const meridians = [0, 30, 60, 90, 120, 150].map((l) => makeMeridian(l));
 
@@ -186,7 +186,7 @@ export function HoloCore({ className }: { className?: string }) {
       const rect = canvas.getBoundingClientRect();
       w = rect.width;
       h = rect.height;
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = Math.min(1.5, window.devicePixelRatio || 1);
       canvas.width = Math.max(1, Math.round(w * dpr));
       canvas.height = Math.max(1, Math.round(h * dpr));
       draw(rotX, rotY);
