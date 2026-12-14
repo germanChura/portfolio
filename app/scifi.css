@@ -613,6 +613,36 @@
   }
 }
 
+/* ---------- Rendimiento: quitar blurs/filtros caros ---------- */
+.site-header {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(var(--chrome-rgb), 0.94);
+}
+
+.site-header.is-scrolled {
+  background: rgba(var(--chrome-rgb), 0.97);
+}
+
+.floating-chip,
+.portrait-tag,
+.back-to-top {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.floating-chip {
+  background: rgba(var(--chrome-rgb), 0.94);
+}
+
+.back-to-top {
+  background: rgba(var(--panel-rgb), 0.9);
+}
+
+.hero-glow {
+  filter: none;
+}
+
 /* ---------- Base ---------- */
 html {
   background: var(--scifi-space);

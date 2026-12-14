@@ -43,12 +43,12 @@ export const experience: Experience[] = [
   {
     role: "Software Developer",
     company: "Netsolutions Peru SAC",
-    period: "Feb 2025 — Present",
+    period: "Feb 2025 — Nov 2026",
     location: "Remote",
     description:
       "Building client websites with React, Laravel, Angular and CodeIgniter. Working by tasks, MVC methodologies and remote coordination with the team.",
     tags: ["React", "Laravel", "Angular", "CodeIgniter"],
-    current: true,
+    current: false,
     href: siteConfig.links.netsolutions,
   },
   {

@@ -94,12 +94,12 @@ export const experience: Experience[] = [
   {
     role: "Desarrollador de Software",
     company: "Netsolutions Peru SAC",
-    period: "Feb 2025 — Actualidad",
+    period: "Feb 2025 — Nov 2026",
     location: "Remoto",
     description:
       "Desarrollo de sitios web para clientes con React, Laravel, Angular y CodeIgniter. Trabajo por tareas, metodologías MVC y coordinación remota con el equipo.",
     tags: ["React", "Laravel", "Angular", "CodeIgniter"],
-    current: true,
+    current: false,
     href: siteConfig.links.netsolutions,
   },
   {

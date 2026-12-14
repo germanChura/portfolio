@@ -31,7 +31,7 @@ export function ScrollCompanion({ className }: { className?: string }) {
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
       renderer.setClearColor(0x000000, 0);
-      renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
+      renderer.setPixelRatio(1);
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
@@ -42,7 +42,7 @@ export function ScrollCompanion({ className }: { className?: string }) {
       const OUTER = 1.5;
 
       // ===== Disco de acreción (partículas en espiral, color por cercanía) =====
-      const N = 3200;
+      const N = 1500;
       const aAngle = new Float32Array(N);
       const aRate = new Float32Array(N);
       const aPhase = new Float32Array(N);
@@ -162,7 +162,7 @@ export function ScrollCompanion({ className }: { className?: string }) {
       // Halo de lente gravitacional (luz curvada alrededor del agujero)
       const arcTopColor = new THREE.Color(0x9dc1ef);
       const arcBotColor = new THREE.Color(0x2563eb);
-      const archGeo = new THREE.RingGeometry(0.3, 0.72, 96, 1);
+      const archGeo = new THREE.RingGeometry(0.3, 0.72, 64, 1);
       const arcMat = new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,

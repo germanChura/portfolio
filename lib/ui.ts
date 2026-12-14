@@ -32,7 +32,7 @@ const es = {
     socialAria: "Redes y contacto",
   },
   hero: {
-    availability: "Abierto a nuevos retos",
+    availability: "Disponible para nuevas oportunidades",
     kicker: "Hola, soy",
     role: "Desarrollador Full Stack",
     description:
@@ -60,7 +60,7 @@ const es = {
     quoteFooter: "Mi perfil de LinkedIn",
     current: "Actualmente",
     currentText:
-      "Desarrollo full stack en En Camino y software para clientes en Netsolutions Peru.",
+      "Desarrollo full stack en En Camino y estoy abierto a nuevas oportunidades.",
     currentLink: "Ver En Camino",
   },
   experience: {
@@ -234,7 +234,7 @@ const en: UI = {
     socialAria: "Social and contact",
   },
   hero: {
-    availability: "Open to new challenges",
+    availability: "Available for new opportunities",
     kicker: "Hi, I'm",
     role: "Full Stack Developer",
     description:
@@ -262,7 +262,7 @@ const en: UI = {
     quoteFooter: "My LinkedIn profile",
     current: "Currently",
     currentText:
-      "Full stack development at En Camino and client software at Netsolutions Peru.",
+      "Full stack development at En Camino and open to new opportunities.",
     currentLink: "Visit En Camino",
   },
   experience: {
