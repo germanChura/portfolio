@@ -15,4 +15,14 @@ yarn-error.log*
 .pnpm-debug.log*
 .DS_Store
 *.tsbuildinfo
-/cv/
+/cv/*
+!/cv/latex/
+/cv/latex/*
+!/cv/latex/*.tex
+!/cv/latex/README.md
+!/cv/latex/img/
+/cv/latex/img/*
+!/cv/latex/img/*.jpeg
+!/cv/latex/img/*.jpg
+!/cv/latex/img/*.png
+!/cv/latex/img/LEEME.txt

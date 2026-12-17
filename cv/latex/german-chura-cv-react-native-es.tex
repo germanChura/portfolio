@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=1.8cm,right=1.8cm,top=2cm,bottom=2cm]{geometry}
+\usepackage[sfdefault]{roboto}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{needspace}
+\usepackage{microtype}
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{244A86}
+\definecolor{muted}{HTML}{666666}
+\definecolor{rule}{HTML}{9AA7B8}
+
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\linespread{1.16}\selectfont
+\sloppy
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\vspace{2pt}{\color{rule}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{11pt}{6pt}
+
+\newcommand{\csep}{\;{\color{muted}\textperiodcentered}\;}
+\newcommand{\tech}[1]{{\color{accent}#1}\,}
+\newcommand{\skillgroup}[3]{%
+  \par\addvspace{3pt}\noindent
+  \begin{minipage}[t]{3.4cm}\color{accent}#1\hspace{1.2mm}\textbf{#2}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-3.6cm\relax}\raggedright #3\end{minipage}\par
+}
+
+\newcommand{\job}[4]{%
+  \needspace{3\baselineskip}
+  \noindent\textbf{#1}\hfill{\small\color{muted}#4}\par
+  {\itshape #2}\hfill{\small\color{muted}#3}\par
+  \vspace{1pt}
+}
+\newcommand{\edu}[4]{%
+  \needspace{3\baselineskip}
+  \noindent\textbf{#1}\hfill{\small\color{muted}#4}\par
+  {\itshape #2}\hfill{\small\color{muted}#3}\par
+  \vspace{1pt}
+}
+\newcommand{\proj}[4]{%
+  \needspace{3\baselineskip}
+  \noindent\textbf{#1}\hfill{\small\color{muted}#4}\par
+  {\itshape #2}\hfill{\small\color{muted}#3}\par
+  \vspace{1pt}
+}
+\newcommand{\cvbullets}[1]{%
+  \begin{itemize}[leftmargin=1.4em,labelsep=0.5em,topsep=3pt,itemsep=2.5pt,parsep=1pt,partopsep=0pt]
+    #1
+  \end{itemize}
+}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{22}{26}\selectfont\bfseries German Oliver Chura Condori}\\[3pt]
+  {\color{accent}\large Desarrollador React Native}\\[2pt]
+  {\small\color{muted} Mobile \csep React Native \csep Expo \csep Firebase \csep TypeScript \csep Android}\\[6pt]
+  {\small {\color{accent}\faMapMarker}\ Puno, Perú\csep{\color{accent}\faPhone}\ +51 944 161 375\csep{\color{accent}\faEnvelope}\ \href{mailto:gechurac@est.unap.edu.pe}{gechurac@est.unap.edu.pe}}\\
+  {\small {\color{accent}\faGlobe}\ \href{https://germanchura.vercel.app}{germanchura.vercel.app}\csep{\color{accent}\faLinkedin}\ \href{https://pe.linkedin.com/in/german-chura}{linkedin.com/in/german-chura}\csep{\color{accent}\faGithub}\ \href{https://github.com/germanChura}{github.com/germanChura}}\\
+  {\small {\color{accent}\faAndroid}\ \href{https://play.google.com/store/apps/details?id=com.perdidotech.perdido&hl=es_PE}{Perdido en Google Play}}
+\end{center}
+
+\section*{\faUserTie\hspace{1.8mm}PERFIL PROFESIONAL}
+Desarrollador mobile enfocado en React Native con Expo y Firebase, egresado de Ingeniería de Sistemas con más de 2 años de experiencia construyendo productos web y móviles de punta a punta. Lideré \textit{Perdido}, app Android desarrollada con React Native (Expo) y Firebase que superó 1K descargas en Google Play y alcanzó el Top 30 de la Huawei Developer Competition LatAm. Complemento mi perfil mobile con React, TypeScript, Node.js y Laravel para integrar interfaces con APIs, bases de datos y equipos de producto.
+
+\section*{\faMobile\hspace{1.8mm}EXPERIENCIA EN REACT NATIVE Y DESARROLLO MÓVIL}
+
+\proj{Perdido}{Líder de proyecto · Desarrollador React Native}{\tech{\faReact}React Native con Expo \csep \tech{\faFire}Firebase \csep \tech{\faAndroid}Android}{2024}
+\cvbullets{
+  \item Desarrollé la app Android con React Native (Expo) y Firebase para reportar y recuperar mascotas, objetos y personas perdidas: reportes con fotos y ubicación aproximada, chat entre usuarios, filtros avanzados por tipo, zona y fecha y notificaciones geolocalizadas.
+  \item Diseñé flujos mobile simples para publicar un reporte y encontrar coincidencias por zona y fecha, priorizando la usabilidad y una comunidad solidaria.
+  \item Publiqué la app en Google Play Console (1K+ descargas) y lideré el proyecto hasta el Top 30 de la Huawei Developer Competition LatAm.
+  \item Presenté Perdido en Emprendelaria Puno, la feria de emprendimiento de la ciudad de Puno.
+}
+
+\section*{\faBriefcase\hspace{1.8mm}EXPERIENCIA PROFESIONAL ADICIONAL}
+
+\job{En Camino}{Desarrollador Full Stack}{Remoto}{2025 -- Actualidad}
+\cvbullets{
+  \item Desarrollo de un marketplace local: catálogo, mapa de tiendas, carrito, cuentas de usuario y flujos de registro para deliverys y bodegas.
+  \item Evolución de los flujos de compra y descubrimiento local de punta a punta.
+}
+
+\job{Netsolutions Peru S.A.C.}{Desarrollador de Software}{Remoto}{Feb 2025 -- Nov 2026}
+\cvbullets{
+  \item Desarrollo de sitios web para clientes con React, Laravel, Angular, .NET, CodeIgniter, SQL Server, MySQL y Moodle.
+  \item Implementación de funcionalidades y mantenimiento de plataformas con arquitectura MVC.
+}
+
+\job{Gobierno Regional de Puno}{Desarrollador de Software}{Puno, Perú}{Sep 2024 -- Dic 2024}
+\cvbullets{
+  \item Desarrollo de MARI, sistema de papeletas de salida con firma digital para virtualizar el trámite.
+  \item Creación y mantenimiento de sistemas web para la institución en producción.
+}
+
+\job{Universidad Nacional del Altiplano}{Desarrollador de Software}{Puno, Perú}{Feb 2024 -- May 2024}
+\cvbullets{
+  \item Plataforma de anuncios segmentados por grupos con React, Express y MariaDB.
+}
+
+\job{NetSolutions S.A.C.}{Desarrollador}{Puno, Perú}{Sep 2023 -- Nov 2023}
+\cvbullets{
+  \item Desarrollo de aplicaciones web con C\#, .NET, MVC y Angular.
+}
+
+\section*{\faTools\hspace{1.8mm}HABILIDADES TÉCNICAS}
+
+\skillgroup{\faMobile}{Mobile}{\tech{\faReact}React Native (Expo), \tech{\faFire}Firebase, \tech{\faAndroid}Android, \tech{\faGooglePlay}Google Play Console, geolocalización, notificaciones, APIs REST}
+\skillgroup{\faLaptopCode}{Frontend}{\tech{\faReact}React, Next.js, TypeScript, \tech{\faJs}JavaScript, \tech{\faAngular}Angular, \tech{\faHtml5}HTML5, \tech{\faCss3}CSS3}
+\skillgroup{\faServer}{Backend}{NestJS, \tech{\faNodeJs}Node.js, Express, \tech{\faLaravel}Laravel, \tech{\faPhp}PHP, \tech{\faMicrosoft}.NET, C\#, CodeIgniter, Livewire, Quasar}
+\skillgroup{\faDatabase}{Bases de datos}{\tech{\faFire}Firebase, SQL, MySQL, SQL Server, MariaDB, MongoDB}
+\skillgroup{\faCogs}{Herramientas}{\tech{\faGit}Git, \tech{\faGithub}GitHub, MVC, metodologías ágiles, \tech{\faSitemap}PlantUML (diagramas UML), LaTeX}
+
+\section*{\faGraduationCap\hspace{1.8mm}EDUCACIÓN}
+\edu{Universidad Nacional del Altiplano (UNA Puno)}{Ingeniería de Sistemas}{Puno, Perú}{2020 -- 2024}
+\edu{COAR Puno}{Bachillerato Internacional}{Puno, Perú}{2017 -- 2019}
+
+\section*{\faLanguage\hspace{1.8mm}IDIOMAS}
+Español (Nativo)\csep Inglés (B1 intermedio)\csep Quechua (Básico)\csep Portugués (Básico)
+
+\section*{\faTrophy\hspace{1.8mm}LOGROS Y CERTIFICACIONES}
+\cvbullets{
+  \item 1K+ descargas en Google Play con Perdido (React Native + Expo + Firebase).
+  \item Top 30 --- Huawei Developer Competition LatAm 2024.
+  \item Huawei Seeds for the Future 2024 --- Top 30 Perú.
+  \item 2.\textsuperscript{o} lugar --- Hack Aru 2025.
+  \item Beca Permanencia --- PRONABEC (2021 -- 2024).
+  \item 60+ repositorios públicos en GitHub.
+  \item Certificaciones: English Academy --- Platzi; Intermediate English Course B1 --- Platzi; Programación lógica para niños --- Code.org / CIP.
+}
+
+\newpage
+
+% ============================================================
+% EVIDENCIAS · APP PERDIDO (REACT NATIVE)
+% Capturas reales copiadas de public/perdido-photos a
+% cv/latex/img/perdido-01..07.jpeg
+% ============================================================
+\section*{\faMobile\hspace{1.8mm}EVIDENCIAS DE LA APP · PERDIDO (REACT NATIVE)}
+{\small\color{muted}Capturas reales de la app desarrollada con React Native (Expo) y Firebase: autenticación, registro, feed de reportes cercanos, búsqueda con filtros, detalle con fotos, perfil y mapa de reportes geolocalizados.}
+\vspace{6pt}
+
+\noindent
+\begin{minipage}[t]{0.235\linewidth}\centering
+  \includegraphics[height=7cm,keepaspectratio]{img/perdido-01.jpeg}\\[3pt]
+  {\scriptsize\color{muted}\textbf{Inicio de sesión}\\Correo, contraseña y recuperación}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\linewidth}\centering
+  \includegraphics[height=7cm,keepaspectratio]{img/perdido-02.jpeg}\\[3pt]
+  {\scriptsize\color{muted}\textbf{Registro de usuario}\\Nombre, correo, fecha, ciudad y contraseña}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\linewidth}\centering
+  \includegraphics[height=7cm,keepaspectratio]{img/perdido-03.jpeg}\\[3pt]
+  {\scriptsize\color{muted}\textbf{Feed ``Cerca''}\\Reportes de mascotas, objetos y personas cercanas}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\linewidth}\centering
+  \includegraphics[height=7cm,keepaspectratio]{img/perdido-04.jpeg}\\[3pt]
+  {\scriptsize\color{muted}\textbf{Buscar}\\Búsqueda por texto y filtros por categoría}
+\end{minipage}
+
+\vspace{10pt}
+
+\noindent
+\begin{minipage}[t]{0.30\linewidth}\centering
+  \includegraphics[height=7cm,keepaspectratio]{img/perdido-05.jpeg}\\[3pt]
+  {\scriptsize\color{muted}\textbf{Detalle del reporte}\\Fotos, descripción, ubicación y contacto}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}\centering
+  \includegraphics[height=7cm,keepaspectratio]{img/perdido-06.jpeg}\\[3pt]
+  {\scriptsize\color{muted}\textbf{Perfil y publicaciones}\\Editar perfil, ver vistas y gestionar reportes}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}\centering
+  \includegraphics[height=7cm,keepaspectratio]{img/perdido-07.jpeg}\\[3pt]
+  {\scriptsize\color{muted}\textbf{Mapa de reportes}\\Reportes geolocalizados por zona en el mapa}
+\end{minipage}
+
+\end{document}

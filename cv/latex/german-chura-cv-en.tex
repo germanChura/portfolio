@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=1.8cm,right=1.8cm,top=2cm,bottom=2cm]{geometry}
+\usepackage[sfdefault]{roboto}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{needspace}
+\usepackage{microtype}
+\usepackage{fontawesome5}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{244A86}
+\definecolor{muted}{HTML}{666666}
+\definecolor{rule}{HTML}{9AA7B8}
+
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\linespread{1.18}\selectfont
+\sloppy
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\vspace{2pt}{\color{rule}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{11pt}{6pt}
+
+\newcommand{\csep}{\;{\color{muted}\textperiodcentered}\;}
+\newcommand{\tech}[1]{{\color{accent}#1}\,}
+\newcommand{\skillgroup}[3]{%
+  \par\addvspace{3pt}\noindent
+  \begin{minipage}[t]{3.4cm}\color{accent}#1\hspace{1.2mm}\textbf{#2}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-3.6cm\relax}\raggedright #3\end{minipage}\par
+}
+
+\newcommand{\job}[4]{%
+  \needspace{3\baselineskip}
+  \noindent\textbf{#1}\hfill{\small\color{muted}#4}\par
+  {\itshape #2}\hfill{\small\color{muted}#3}\par
+  \vspace{1pt}
+}
+\newcommand{\edu}[4]{%
+  \needspace{3\baselineskip}
+  \noindent\textbf{#1}\hfill{\small\color{muted}#4}\par
+  {\itshape #2}\hfill{\small\color{muted}#3}\par
+  \vspace{1pt}
+}
+\newcommand{\proj}[4]{%
+  \needspace{3\baselineskip}
+  \noindent\textbf{#1}\hfill{\small\color{muted}#4}\par
+  {\itshape #2}\hfill{\small\color{muted}#3}\par
+  \vspace{1pt}
+}
+\newcommand{\cvbullets}[1]{%
+  \begin{itemize}[leftmargin=1.4em,labelsep=0.5em,topsep=3pt,itemsep=2.5pt,parsep=1pt,partopsep=0pt]
+    #1
+  \end{itemize}
+}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{22}{26}\selectfont\bfseries German Oliver Chura Condori}\\[3pt]
+  {\color{accent}\large Full Stack Developer}\\[7pt]
+  {\small {\color{accent}\faMapMarker}\ Puno, Peru\csep{\color{accent}\faPhone}\ +51 944 161 375\csep{\color{accent}\faEnvelope}\ \href{mailto:gechurac@est.unap.edu.pe}{gechurac@est.unap.edu.pe}}\\
+  {\small {\color{accent}\faGlobe}\ \href{https://germanchura.vercel.app}{germanchura.vercel.app}\csep{\color{accent}\faLinkedin}\ \href{https://pe.linkedin.com/in/german-chura}{linkedin.com/in/german-chura}\csep{\color{accent}\faGithub}\ \href{https://github.com/germanChura}{github.com/germanChura}}
+\end{center}
+
+\section*{\faUserTie\hspace{1.8mm}PROFESSIONAL SUMMARY}
+Systems Engineering graduate and full stack developer with 2+ years of experience building web and mobile products end-to-end. Experienced in React, Next.js, TypeScript, Laravel, NestJS, React Native and Firebase. Led \textit{Perdido}, an app with 1K+ Google Play downloads and Top 30 at the Huawei Developer Competition LatAm. I use UML diagrams with PlantUML for software planning. Focused on product, performance and social impact.
+
+\section*{\faBriefcase\hspace{1.8mm}PROFESSIONAL EXPERIENCE}
+
+\job{En Camino}{Full Stack Developer}{Remote}{2025 -- Present}
+\cvbullets{
+  \item Building a marketplace for local entrepreneurs in Peru: catalog, store map, cart, user accounts and registration flows.
+  \item Working end-to-end on product evolution, purchase flows and local discovery.
+}
+
+\job{Netsolutions Peru S.A.C.}{Software Developer}{Remote}{Feb 2025 -- Nov 2026}
+\cvbullets{
+  \item Built client websites with React, Laravel, Angular, .NET, CodeIgniter, SQL Server, MySQL and Moodle.
+  \item Implemented features and maintained platforms using MVC architecture.
+}
+
+\job{Gobierno Regional de Puno}{Software Developer}{Puno, Peru}{Sep 2024 -- Dec 2024}
+\cvbullets{
+  \item Developed MARI, a digital leave-permit system with electronic signatures to virtualize the process.
+  \item Built and maintained web systems for the institution.
+}
+
+\job{Universidad Nacional del Altiplano}{Software Developer}{Puno, Peru}{Feb 2024 -- May 2024}
+\cvbullets{
+  \item Built a group-targeted announcement platform with React, Express and MariaDB.
+}
+
+\job{NetSolutions S.A.C.}{Developer}{Puno, Peru}{Sep 2023 -- Nov 2023}
+\cvbullets{
+  \item Developed web applications with C\#, .NET, MVC and Angular.
+}
+
+\section*{\faLaptopCode\hspace{1.8mm}SELECTED PROJECTS}
+
+\proj{Perdido}{Project Lead}{\tech{\faAndroid}Android \csep \tech{\faFire}Firebase}{2024}
+\cvbullets{
+  \item Android app to report and recover lost pets, objects and people; 1K+ Google Play downloads.
+  \item Top 30 best projects at the Huawei Developer Competition LatAm.
+  \item Presented at Emprendelaria, Puno's entrepreneurship fair.
+}
+
+\proj{MARI}{Full Stack Developer}{Web system \csep Electronic signature}{2024}
+\cvbullets{
+  \item Digital leave-permit system for Gobierno Regional de Puno workers, with electronic signatures.
+}
+
+\proj{Wawa Aru}{Developer}{Educational games \csep Product design}{2025}
+\cvbullets{
+  \item Aymara learning minigames; 2nd place at Hack Aru 2025.
+}
+
+\section*{\faGraduationCap\hspace{1.8mm}EDUCATION}
+\edu{Universidad Nacional del Altiplano (UNA Puno)}{Systems Engineering}{Puno, Peru}{2020 -- 2024}
+\edu{COAR Puno}{International Baccalaureate}{Puno, Peru}{2017 -- 2019}
+
+\section*{\faTools\hspace{1.8mm}TECHNICAL SKILLS}
+\skillgroup{\faLaptopCode}{Frontend}{\tech{\faReact}React, Next.js, TypeScript, \tech{\faJs}JavaScript, \tech{\faAngular}Angular, \tech{\faReact}React Native, \tech{\faHtml5}HTML5, \tech{\faCss3}CSS3}
+\skillgroup{\faServer}{Backend}{\tech{\faLaravel}Laravel, NestJS, \tech{\faNodeJs}Node.js, Express, \tech{\faMicrosoft}.NET, C\#, \tech{\faPhp}PHP, CodeIgniter, Livewire, Quasar}
+\skillgroup{\faDatabase}{Databases}{\tech{\faDatabase}MySQL, SQL Server, MariaDB, MongoDB, \tech{\faFire}Firebase, SQL}
+\skillgroup{\faCogs}{Tools}{\tech{\faGit}Git, \tech{\faGithub}GitHub, MVC, Agile, \tech{\faGooglePlay}Google Play Console, Moodle, LaTeX, Beamer, \tech{\faSitemap}PlantUML (UML diagrams)}
+
+\section*{\faLanguage\hspace{1.8mm}LANGUAGES}
+Spanish (Native)\csep English (B1 Intermediate)\csep Quechua (Basic)\csep Portuguese (Basic)
+
+\section*{\faTrophy\hspace{1.8mm}AWARDS AND CERTIFICATIONS}
+\cvbullets{
+  \item Huawei Seeds for the Future 2024 --- Top 30 Peru.
+  \item Top 30 --- Huawei Developer Competition LatAm 2024.
+  \item 2nd place --- Hack Aru 2025.
+  \item PRONABEC Permanencia Scholarship (2021 -- 2024).
+  \item 60+ public repositories on GitHub; 1K+ Google Play downloads (Perdido).
+  \item Certifications: English Academy --- Platzi; Intermediate English Course B1 --- Platzi; Logic Programming for Kids --- Code.org / CIP.
+}
+
+\end{document}

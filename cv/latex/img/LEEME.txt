@@ -1,0 +1,19 @@
+Capturas para el CV de React Native
+====================================
+
+Las imágenes perdido-01.jpeg ... perdido-07.jpeg son copias de las
+capturas de la app Perdido que están en public/perdido-photos/
+(archivos originales "WhatsApp Image ...").
+
+Orden dentro del CV:
+  01  Inicio de sesión
+  02  Registro de usuario
+  03  Feed "Cerca"
+  04  Buscar
+  05  Detalle del reporte
+  06  Perfil y publicaciones
+  07  Mapa de reportes
+
+Si reemplazas alguna captura, actualiza el archivo con el mismo
+nombre en esta carpeta y recompila german-chura-cv-react-native-es.tex
+desde cv/latex/.
